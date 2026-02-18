@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ERPNext Completion Tracker</title>
+  <meta name="description" content="Track ERPNext implementation task statuses with a premium liquid glass UI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=SF+Pro+Display:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated gradient blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="blob blob-4"></div>
+    <div class="blob blob-5"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="glass-header">
+      <div class="header-content">
+        <div class="header-left">
+          <div class="logo-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2" />
+              <rect x="9" y="3" width="6" height="4" rx="1" />
+              <path d="M9 14l2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <h1>ERPNext Completion</h1>
+            <p class="subtitle">Implementation Task Tracker</p>
+          </div>
+        </div>
+        <div class="header-right">
+          <div class="progress-ring-container">
+            <svg class="progress-ring" viewBox="0 0 80 80">
+              <circle class="progress-ring-bg" cx="40" cy="40" r="34" />
+              <circle class="progress-ring-fill" cx="40" cy="40" r="34" />
+            </svg>
+            <span class="progress-percent" id="progressPercent">0%</span>
+          </div>
+          <div class="stats-summary" id="statsSummary">
+            <div class="stat-item" id="statImplemented"><span class="stat-count">0</span><span class="stat-label">Done</span></div>
+            <div class="stat-item" id="statPartial"><span class="stat-count">0</span><span class="stat-label">Partial</span></div>
+            <div class="stat-item" id="statPending"><span class="stat-count">0</span><span class="stat-label">Pending</span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar glass-card">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+      <button class="filter-btn" data-filter="partial">Partial</button>
+      <button class="filter-btn" data-filter="implemented">Implemented</button>
+    </div>
+
+    <!-- Task list -->
+    <main class="task-list" id="taskList"></main>
+
+    <!-- Footer -->
+    <footer class="glass-footer">
+      <p>Western Capital · ERPNext Implementation Tracker</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
